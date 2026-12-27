@@ -13,3 +13,20 @@ body,h1,h2,h3,p,ul{
       max-width: 100%;
       display: block;
   }
+
+.comparison { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px; background: #eee6da; font: 600 .92rem system-ui,sans-serif; }
+.comparison span { margin-right: 10px; }
+.comparison a { padding: 10px 14px; color: #442b1c; text-decoration: underline; text-underline-offset: 4px; }
+.comparison a.active { background: #40271c; color: white; text-decoration: none; border-radius: 3px; }
+#root :focus-visible { outline: 3px solid #2181ce; outline-offset: 2px; }
+#root .notice { clear: both; padding-top: 12px; font: 1rem/1.4 system-ui,sans-serif; color: #4c3425; }
+#root .notice:empty { display:none; }
+#root #assine input { min-width: 0; }
+@media(max-width: 740px) {
+  .comparison span { width: 100%; margin: 0; text-align: center; }
+  #root header nav ul { display: flex; justify-content: center; gap: 0; flex-wrap: wrap; }
+  #root header nav a.linki { padding: 10px 7px; font-size: 1rem; }
+  #root main h1 { font-size: clamp(2rem, 9vw, 3rem); }
+  #root #assine form { display: grid; gap: 8px; width: 100%; }
+  #root #assine form input, #root #assine form button { width: 100%; box-sizing: border-box; }
+}

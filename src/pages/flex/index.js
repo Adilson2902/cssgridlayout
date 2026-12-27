@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import './flex.css'
 import Logo from '../../assets/brafe.png'
 import foto1 from '../../assets/cafe-1.jpg'
@@ -9,39 +10,45 @@ import { Link } from 'react-router-dom'
 
 
 function Flex(){
+    const [message, setMessage] = useState("")
+    function preview(event) {
+        event.preventDefault()
+        setMessage("E-mail válido. Este exemplo não envia dados.")
+    }
+
 
 
     return(
        <div>
             <header className="menu-flex">
             <div className="container-flex" >
-          <Link className="menu-logo-flex" to='/'> <img src={Logo}></img> </Link>
+          <Link className="menu-logo-flex" to='/'> <img src={Logo} alt="Brafé" /> </Link>
      
             <nav className="menu-nav-flex">
                 <ul >
-                    <li>  <Link className="linki" to='/'>Sobre</Link></li>
-                    <li>  <Link className="linki" to='/'>Produtos</Link></li>
-                    <li>  <Link className="linki" to='/'>Portfólio</Link></li>
-                    <li>  <Link className="linki" to='/'>Contato</Link></li>
+                    <li>  <a className="linki" href="#sobre">Sobre</a></li>
+                    <li>  <a className="linki" href="#produtos">Cafés</a></li>
+                    <li>  <a className="linki" href="#locais">Lojas</a></li>
+                    <li>  <a className="linki" href="#assine">Newsletter</a></li>
                 </ul>
             </nav>
             </div>
         </header>
          <main className="intro-flex ">
-             <h1>Cafés com a cara <br/>do brasil</h1>
+             <h1>Cafés com a cara <br/>do Brasil</h1>
              <p>Direto das fazendas de Minas Gerais</p>
          </main>
      
-             <section className="sobre-flex">
+             <section id="sobre" className="sobre-flex">
                  <h2>Uma Mistura de</h2>
      
                  <div className="container-flex">
                      <div className="sobre-item-flex">
-                         <img src={foto1}></img>
+                         <img src={foto1} alt="Café da casa" />
                          <h3>amor</h3>
                      </div>
                      <div className="sobre-item-flex">
-                         <img src={foto2}></img>
+                         <img src={foto2} alt="Preparo do café" />
                          <h3>perfeição</h3>
                      </div>
                  </div>
@@ -52,7 +59,7 @@ function Flex(){
                  </p>
      
              </section>
-             <section className="produtos-flex">
+             <section id="produtos" className="produtos-flex">
                  <div className="container-flex">
                      <div className="produtos-item-flex">
      
@@ -77,63 +84,64 @@ function Flex(){
                          </p>
                      </div>
                  </div>
-                 <Link to="/" className="produtos-btn-flex" >Saiba Mais</Link>
+                 <a href="#locais" className="produtos-btn-flex">Ver lojas</a>
      
              </section>
-             <section className="locais-flex " >
+             <section id="locais" className="locais-flex " >
                  <div className="locais-item-flex container-flex">
                  <div className="locais-img-flex">
-                     <img src={foto3}></img> 
+                     <img src={foto3} alt="Loja de Botafogo" /> 
                      </div>   
                      <div className="locais-info-flex">
                          <h2>Botafogo</h2>
                          <p>As condições climaticas não eram as melhores nessa primeira escolha e, entre
                              1800 e 1850,tentou-se o cultivo
                          </p>
-                         <Link to="/" className="locais-btn-flex ">Ver Mapa</Link>
+                         <a className="locais-btn-flex " href="https://www.google.com/maps/search/?api=1&amp;query=Braf%C3%A9+Botafogo">Buscar no mapa</a>
                      </div>
      
                  </div>
                  <div className="locais-item-flex container-flex">
                      <div className="locais-img-flex">
-                     <img src={foto4}></img>
+                     <img src={foto4} alt="Loja do Iguatemi" />
                      </div>    
                      <div className="locais-info-flex">
                          <h2>Iguatemi</h2>
                          <p>As condições climaticas não eram as melhores nessa primeira escolha e, entre
                              1800 e 1850,tentou-se o cultivo
                          </p>
-                         <Link to="/" className="locais-btn-flex">Ver Mapa</Link>
+                         <a className="locais-btn-flex" href="https://www.google.com/maps/search/?api=1&amp;query=Braf%C3%A9+Iguatemi">Buscar no mapa</a>
                      </div>
      
                  </div>
                  <div className="locais-item-flex container-flex">
                  <div className="locais-img-flex">
-                     <img src={foto5}></img>
+                     <img src={foto5} alt="Loja do Mineirão" />
                      </div>    
                      <div className="locais-info-flex">
                          <h2>Mineirão</h2>
                          <p>As condições climaticas não eram as melhores nessa primeira escolha e, entre
                              1800 e 1850,tentou-se o cultivo
                          </p>
-                         <Link to="/" className="locais-btn-flex">Ver Mapa</Link>
+                         <a className="locais-btn-flex" href="https://www.google.com/maps/search/?api=1&amp;query=Braf%C3%A9+Mineirão">Buscar no mapa</a>
                      </div>
      
                  </div>
              </section>
      
-             <section className="assine-flex">
+             <section id="assine" className="assine-flex">
      
                  <div className="container-flex">
                      <div className="assine-info-flex">
-                         <h2>Assine Nossa Newletter</h2>
+                         <h2>Assine Nossa Newsletter</h2>
                          <p>promoções e eventos mensais</p>
                      </div>
-                     <form className=""> 
-                         <label>E-mail</label>
-                         <input type="text" placeholder="Digite seu e-mail"></input>
-                         <button type="submit">Enviar</button>
+                     <form className="" onSubmit={preview} onChange={() => setMessage("")}> 
+                         <label htmlFor="email">E-mail</label>
+                         <input id="email" type="email" autoComplete="email" required aria-label="E-mail de demonstração" placeholder="Digite seu e-mail" />
+                         <button type="submit">Validar</button>
                      </form>
+                <p className="notice" role="status">{message}</p>
                  </div>
              </section>
      
@@ -145,7 +153,7 @@ function Flex(){
                      </p>
                   
                      <div className="footter-img-flex">
-                     <img src={Logo}></img>
+                     <img src={Logo} alt="Brafé" />
                      </div>
                  </div>
              </footer>
